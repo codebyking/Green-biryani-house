@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Biryani House – Begusarai | Royal Dining Experience</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --royal-gold: #d4af37;
+      --deep-green: #1e3f20;
+      --light-gold: #f1e5ac;
+      --dark-red: #8b0000;
+      --cream: #f8f4e9;
+      --dark-wood: #553c2b;
+      --royal-purple: #4e1a6b;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f4e9"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23f1e5ac" stroke-width="0.5"/></svg>');
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--deep-green);
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(to bottom, rgba(30, 63, 32, 0.95), rgba(30, 63, 32, 0.85)), 
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 15px 20px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      border-bottom: 2px solid var(--royal-gold);
+    }
+    
+    header.scrolled {
+      padding: 10px 20px;
+      background: rgba(30, 63, 32, 0.98);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo h1 {
+      font-size: 1.8rem;
+      color: var(--royal-gold);
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+      margin-left: 10px;
+    }
+    
+    .logo-icon {
+      font-size: 2rem;
+      color: var(--royal-gold);
+    }
+    
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--royal-gold);
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover {
+      color: var(--royal-gold);
+    }
+    
+    nav a:hover:after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 160px 20px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1.5s ease-out;
+    }
+    
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: var(--royal-gold);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      background: var(--royal-gold);
+      color: var(--deep-green);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border: 2px solid var(--royal-gold);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      background: transparent;
+      color: var(--royal-gold);
+    }
+    
+    .btn.outline {
+      background: transparent;
+      color: var(--royal-gold);
+    }
+    
+    .btn.outline:hover {
+      background: var(--royal-gold);
+      color: var(--deep-green);
+    }
+    
+    .btn i {
+      margin-right: 8px;
+    }
+    
+    /* Section Styles */
+    .section {
+      padding: 80px 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--royal-gold);
+      margin: 15px auto;
+    }
+    
+    /* Menu Section */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .menu-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      border: 1px solid var(--royal-gold);
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .menu-card-img {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .menu-card:hover .menu-card-img img {
+      transform: scale(1.1);
+    }
+    
+    .menu-card-content {
+      padding: 20px;
+    }
+    
+    .menu-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--deep-green);
+    }
+    
+    .menu-card p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+    
+    .price {
+      font-weight: 600;
+      color: var(--dark-red);
+      font-size: 1.2rem;
+    }
+    
+    /* Gallery Section */
+    .gallery {
+      background: linear-gradient(to bottom, var(--cream) 50%, var(--deep-green) 50%);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      height: 250px;
+      position: relative;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: all 0.4s ease;
+      border: 3px solid var(--royal-gold);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-8px);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-item:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-item:hover:after {
+      opacity: 1;
+    }
+    
+    /* Booking Form */
+    .booking {
+      background: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      position: relative;
+      color: white;
+    }
+    
+    .booking:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(30, 63, 32, 0.9);
+    }
+    
+    .booking .container {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .booking .section-title {
+      color: white;
+    }
+    
+    .booking .section-title:after {
+      background: var(--royal-gold);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    form input, form textarea {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    form input:focus, form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.5);
+      background: white;
+    }
+    
+    form button {
+      background: var(--royal-gold);
+      color: var(--deep-green);
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 30px auto 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      background: var(--light-gold);
+    }
+    
+    /* Contact Section */
+    .contact-info {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .contact-info p {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .contact-info i {
+      color: var(--royal-gold);
+      margin-right: 10px;
+      width: 20px;
+    }
+    
+    .map-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      height: 400px;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--deep-green);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .social-links {
+      margin-bottom: 20px;
+    }
+    
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      margin: 0 10px;
+      line-height: 40px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--royal-gold);
+      color: var(--deep-green);
+      transform: translateY(-3px);
+    }
+    
+    /* Floating Buttons */
+    .float-btns {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 99;
+    }
+    
+    .float-btns a {
+      width: 60px;
+      height: 60px;
+      background: var(--deep-green);
+      color: var(--royal-gold);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 60px;
+      text-decoration: none;
+      font-size: 24px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    
+    .float-btns a:hover {
+      transform: translateY(-5px) scale(1.1);
+      background: var(--royal-gold);
+      color: var(--deep-green);
+      animation: none;
+    }
+    
+    /* Decorative Elements */
+    .royal-border {
+      border: 2px solid var(--royal-gold);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    
+    .crown-icon {
+      color: var(--royal-gold);
+      font-size: 1.5rem;
+      margin-right: 10px;
+    }
+    
+    .royal-pattern {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M0,0 L20,20 M20,0 L0,20" stroke="%23d4af37" stroke-width="0.5"/></svg>');
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+      }
+      
+      nav {
+        margin-top: 15px;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .section {
+        padding: 60px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: 1.5rem;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      nav a {
+        margin: 0 8px;
+        font-size: 0.8rem;
+      }
+      
+      .float-btns {
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .float-btns a {
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-crown logo-icon"></i>
+        <h1>Green Biryani House</h1>
+      </div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Reservations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Experience Royal Biryani</h2>
+      <p>Delicious, Authentic & Fresh Biryani with a Regal Touch in Begusarai</p>
+      <div class="btn-container">
+        <a class="btn" href="tel:+917004026539"><i class="fas fa-phone"></i>+91 7004026539</a>
+        <a class="btn" href="https://wa.me/917004026539" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        <a class="btn outline" href="https://www.swiggy.com/restaurants/green-biryani-house-begusarai-locality" target="_blank"><i class="fas fa-utensils"></i>Order on Swiggy</a>
+        <a class="btn outline" href="https://www.zomato.com/begusarai/green-biryani-house-2-begusarai-locality" target="_blank"><i class="fas fa-concierge-bell"></i>Order on Zomato</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="section" id="menu">
+    <div class="container">
+      <h2 class="section-title">Royal Menu</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chicken Biryani">
+          </div>
+          <div class="menu-card-content">
+            <h3>Chicken Biryani</h3>
+            <p>Succulent chicken pieces marinated in royal spices and layered with fragrant basmati rice</p>
+            <p class="price">₹180</p>
+          </div>
+        </div>
+        
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="data:image/jpeg;base64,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" alt="Mutton Biryani">
+          </div>
+          <div class="menu-card-content">
+            <h3>Mutton Biryani</h3>
+            <p>Tender mutton slow-cooked with aromatic spices and layered with premium basmati rice</p>
+            <p class="price">₹250</p>
+          </div>
+        </div>
+        
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Veg Biryani">
+          </div>
+          <div class="menu-card-content">
+            <h3>Veg Biryani</h3>
+            <p>Fresh vegetables and exotic spices cooked with long-grain basmati rice in the royal style</p>
+            <p class="price">₹150</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Royal Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqyJtNQbdwZoPTro_2yjIOybnKOUveW0Wz98dzJNC6l7oe_Tp2PJxEW59VlCPj6kH55Eb-qPOOJljv8-KXdA5xQvD_gwFEALz7MUJm15uk5FTMFU10xRkdVQSUHlMKFoKvuCmPt=s1360-w1360-h1020-rw" alt="Restaurant Interior">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nopAV08zcLyS_16e8ZPPv7DXVLPPxk-RotTdSWZycNayaRd7bW4HXOozH-uM-DU3h8I3c5EN2WMz5S3-dTLRIr4u_G_XP0vbjUGdTXje9krVRe6RDeY0sRzywMlxNzMzmj_bQHCxA=s1360-w1360-h1020-rw" alt="Biryani Preparation">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4npaDsr33wVSIKKIaQDl8gQI0CL6Yn0fCGjC1qK4Ih-MLYJZGth6f7mFGrMEfONe7oUFG5jZ04p9tl_wD5G6UBXgrifi4bJ9lUyTTBMBo9MLRUDXweFUjcFPoYCbDM_ITAGyZ_zU=s1360-w1360-h1020-rw" alt="Biryani Served">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4npl08Rf5wu_Mrnax_VHDJ1c8P-RSFTI3dgPB_vf0EHoy_9FDyoZbtRJq_QHG1sWgS-xQtn4-7gX_3u134J5MsNsKmU9Mrb53YtqNDQ6QYA5WVENjoYri8KeARnvpUUnkd7P75FC=s1360-w1360-h1020-rw" alt="Dining Experience">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nq1hTdOEHJCcd6kE6_zDeS7twGf-2c2yk1gSmjiJOWYupA1xv_kzZm7Ue3IVGD65WTHvGFyK9jvGuQDcKFyex7jFezfHbjWWeW7HTJ4M_7E915cn722mYxpWzcLbTUUj7cnQRqg=s1360-w1360-h1020-rw" alt="Royal Dining">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4noVQ1xkXA5-Yhg4l-SEU5zztMaG8N86-Kvt8q1rhiFaAq3mVumKKJHO494O7uJLk4PV1jVUt-nPDw1bqtpBsNCGiIx5IgmzncxrqdmSy9qQSecy03mMYm3swQC_zwbFjpE-ujRTmA=s1360-w1360-h1020-rw" alt="Biryani Feast">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/p/AF1QipMmZwmD4x7qGHHNOYpUp-BJWyy3D-MVxA9yZvs8=s1360-w1360-h1020-rw" alt="Special Biryani">
+        </div>
+        <div class="gallery-item">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4no8l6Gu40uArogJW-0csuPD2QqiOY8Dhd7Nv9BNlmoI-mMQ9b7yh7plvxoP8epbR2BbyCsZYk0wB3Y-pbnTvXBbBW9JJz3DMYJtCr5AiVzmrxj0SNu2ayq8LHZiSI7vLZOVPEj0=s1360-w1360-h1020-rw" alt="Chef Special">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section booking" id="booking">
+    <div class="container">
+      <h2 class="section-title">Royal Reservation</h2>
+      <form id="bookingForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Your Royal Name" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" placeholder="Your Contact Number" required>
+        </div>
+        <div class="form-group">
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <input type="time" id="time" required>
+        </div>
+        <div class="form-group">
+          <textarea id="order" rows="4" placeholder="Your Royal Order Details" required></textarea>
+        </div>
+        <button type="submit"><i class="fas fa-crown"></i> Book Now via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Royal Contact</h2>
+      <div class="contact-info">
+        <p><i class="fas fa-phone"></i> +91 7004026539 | 07479447908 | 06299227541</p>
+        <p><i class="fas fa-map-marker-alt"></i> Refinery Township, Begusarai, Bihar</p>
+        <p><i class="fas fa-clock"></i> Open: 11:00 AM - 11:00 PM (Every Day)</p>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps?q=Green%20Biryani%20House%20Begusarai&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+      <p>© 2025 Green Biryani House | All Rights Reserved</p>
+      <p>Crafted with <i class="fas fa-heart" style="color: var(--royal-gold);"></i> for royal dining experiences</p>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <div class="float-btns">
+    <a href="tel:+917004026539"><i class="fas fa-phone"></i></a>
+    <a href="https://wa.me/917004026539" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://maps.google.com/?q=Green+Biryani+House+Begusarai" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+  </div>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.section');
+      
+      function checkVisibility() {
+        sections.forEach(section => {
+          const sectionTop = section.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+          
+          if (sectionTop < windowHeight * 0.85) {
+            section.classList.add('visible');
+          }
+        });
+      }
+      
+      // Initial check
+      checkVisibility();
+      
+      // Check on scroll
+      window.addEventListener('scroll', checkVisibility);
+    });
+
+    // Booking form functionality
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let name = document.getElementById('name').value;
+      let phone = document.getElementById('phone').value;
+      let date = document.getElementById('date').value;
+      let time = document.getElementById('time').value;
+      let order = document.getElementById('order').value;
+      
+      let msg = `Royal Booking Request:%0A%0AName: ${name}%0APhone: ${phone}%0ADate: ${date}%0ATime: ${time}%0AOrder Details: ${order}`;
+      
+      window.open(`https://wa.me/917004026539?text=${msg}`, '_blank');
+      
+      // Reset form
+      this.reset();
+    });
+  </script>
+</body>
+</html>
